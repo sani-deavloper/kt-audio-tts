@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: kt-hindi-tts
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      mkdir -p voices bin &&
+      curl -sL -o /tmp/ffmpeg.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz &&
+      tar -xJf /tmp/ffmpeg.tar.xz -C /tmp &&
+      cp /tmp/ffmpeg-*-amd64-static/ffmpeg bin/ffmpeg &&
+      curl -sL -o voices/hi_IN-priyamvada-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/priyamvada/medium/hi_IN-priyamvada-medium.onnx &&
+      curl -sL -o voices/hi_IN-priyamvada-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/priyamvada/medium/hi_IN-priyamvada-medium.onnx.json &&
+      curl -sL -o voices/hi_IN-pratham-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/pratham/medium/hi_IN-pratham-medium.onnx &&
+      curl -sL -o voices/hi_IN-pratham-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/pratham/medium/hi_IN-pratham-medium.onnx.json
+    startCommand: export PATH="$PWD/bin:$PATH" && uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: KT_TTS_API_KEY
+        sync: false # set your own secret value in the Render dashboard
