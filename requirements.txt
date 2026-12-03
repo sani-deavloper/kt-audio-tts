@@ -6,11 +6,3 @@ espeakng-loader>=0.2.4
 fastapi>=0.110
 uvicorn[standard]>=0.29
 pydantic>=2.6
-
-
-
-
-
-
-
-
